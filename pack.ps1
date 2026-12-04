@@ -1,6 +1,6 @@
-# Thunderstore zip: DLL + manifest + docs.
+# Thunderstore zip: flat layout (DLL + manifest + docs), same as SmartShield and other cjayride releases.
 param(
-    [string] $Version = "1.0.2"
+    [string] $Version = "1.1.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,10 +16,10 @@ if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 $dll = Join-Path $root "bin\Release\net481\Cjayride.SteadySail.dll"
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force -Path (Join-Path $stage "BepInEx\plugins") | Out-Null
+New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
 Copy-Item $dll (Join-Path $dist "Cjayride.SteadySail.dll")
-Copy-Item $dll (Join-Path $stage "BepInEx\plugins\Cjayride.SteadySail.dll")
+Copy-Item $dll (Join-Path $stage "Cjayride.SteadySail.dll")
 
 $licenseRoot = Join-Path $root "LICENSE"
 $licensePkg = Join-Path $pkg "LICENSE"

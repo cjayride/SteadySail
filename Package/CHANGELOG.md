@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+- Auto-right inverted hulls and skip upside-down tick damage so a capsized boat does not sit there and die.
+- Press Use (E) on an upside-down ship to right it.
+- Tamed animals on Stay (and Follow while you are still on the same ship) will not walk, jump, or chase off the deck. Follow after you leave the ship still lets them get off.
+- Hammering a ship asks "Are you sure you want to break this ship?" with Yes / No before it is destroyed.
+- Compatible with Balrond Shipyard hulls (vanilla `Ship` plus child deck colliders / prefab names).
+
+## 1.0.3
+
+- Thunderstore republish: same 1.0.2 code; package zip uses flat layout (DLL + manifest at archive root).
+
 ## 1.0.2
 
 - Re-checked against Valheim 1.0.21 (Steam build 26249040): `Ship.CustomFixedUpdate`, `m_hasSail`, `m_sailWasInPosition`, `m_body`, and `m_nview.IsOwner` still match.

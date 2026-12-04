@@ -1,29 +1,31 @@
 # Steady Sail
 
-Keep your boat stable when raising or lowering the sail in Valheim.
-
-Steady Sail prevents sudden boat rolling and unexpected upward launches caused by sail adjustments. After the sail reaches its new position, the mod briefly dampens the boat's roll and limits its upward speed to help the hull settle smoothly.
+Keep boats stable, recoverable, and safe to live on.
 
 ## Features
 
-- **Stable Sail Adjustments** — Reduces sudden rolling when raising or lowering the sail.
-- **Launch Prevention** — Caps upward velocity to help prevent the boat from being launched into the air.
-- **Configurable Settling** — Adjust how long stabilization remains active after changing the sail.
-- **Adjustable Upward Speed** — Set the maximum upward velocity while stabilization is active.
+- **Stable sail adjustments** — Dampens roll and caps upward speed when raising or lowering the sail.
+- **Capsized hulls** — Auto-rights inverted ships, blocks upside-down hull tick damage, and lets you press **E** (Use) on an upside-down boat to flip it.
+- **Tames on deck** — Animals on Stay will not walk, jump, or chase off a ship (wolves, OdinHorse, etc.). Follow only lets them leave after you leave the ship.
+- **Hammer confirm** — Breaking a ship with the hammer asks **Are you sure you want to break this ship?** with Yes / No.
 
 ## Configuration
-
-Config file:
 
 `BepInEx/config/cjayride.SteadySail.cfg`
 
 | Setting | Default | Description |
 |---|---:|---|
-| `Settle seconds` | `0.4` | Duration in seconds that roll damping remains active after the sail reaches its new height. |
-| `Max upward speed` | `1.5` | Maximum upward speed in meters per second while roll damping is active. |
+| `Settle seconds` | `0.4` | Roll damping after the sail reaches its new height. |
+| `Max upward speed` | `1.5` | Upward speed cap while sail settle is active. |
+| `Auto-right inverted ships` | `true` | Force an upside-down hull upright. |
+| `Right ship with E` | `true` | Use (E) on an inverted ship to right it. |
+| `Block upside-down hull damage` | `true` | Skip vanilla inverted-hull tick damage. |
+| `Right-ship range` | `12` | Distance for the E right-ship action. |
+| `Keep stay tames on ships` | `true` | Pin stay-mode tames to the deck. |
+| `Confirm hammer break` | `true` | Yes/No popup before hammering a ship apart. |
 
 ## Installation
 
 Install **Steady Sail** on both the **client and dedicated server**.
 
-The boat's owner runs the physics simulation, so the mod needs to be installed where the boat's owner is playing.
+Works with vanilla hulls and **Balrond Shipyard** boats (Karve / Knarr / Snekke / Drakkar / Holk / Ashlands Drakkar, including deck colliders and child pieces).
