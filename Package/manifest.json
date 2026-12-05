@@ -1,6 +1,6 @@
 {
     "name": "SteadySail",
-    "version_number": "1.1.0",
+    "version_number": "1.1.2",
     "website_url": "https://discord.gg/cjayride",
     "description": "Stable sails, auto-right capsized ships, keep stay tames on deck, and confirm before hammer-breaking a boat.",
     "dependencies": [

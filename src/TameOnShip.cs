@@ -13,6 +13,10 @@ namespace Cjayride.SteadySail
             }
 
             Character ch = ai.m_character;
+            if (TameShipXfer.BlocksHold(ch))
+            {
+                return false;
+            }
             if (ch == null || !ch.IsTamed() || ch.IsPlayer())
             {
                 return false;
@@ -45,19 +49,34 @@ namespace Cjayride.SteadySail
             return leader != null && OnShip(leader);
         }
 
-        static bool OnShip(Character ch)
+        internal static bool OnShip(Character ch)
+        {
+            return GetShip(ch) != null;
+        }
+
+        internal static Ship GetShip(Character ch)
         {
             if (ch == null)
             {
-                return false;
+                return null;
             }
 
-            if (ch.InNumShipVolumes > 0 || ch.GetStandingOnShip() != null)
+            Ship ship = ch.GetStandingOnShip();
+            if (ship != null)
             {
-                return true;
+                return ship;
             }
 
-            return Hull.Find(ch.m_lastGroundBody) != null;
+            if (ch.InNumShipVolumes > 0)
+            {
+                ship = Hull.Find(ch.m_lastGroundBody);
+                if (ship != null)
+                {
+                    return ship;
+                }
+            }
+
+            return Hull.Find(ch.m_lastGroundBody);
         }
 
         internal static void Freeze(BaseAI ai)
@@ -81,6 +100,11 @@ namespace Cjayride.SteadySail
             __result = true;
             return false;
         }
+
+        static void Postfix(MonsterAI __instance)
+        {
+            TameShipXfer.Tick(__instance);
+        }
     }
 
     [HarmonyPatch(typeof(AnimalAI), nameof(AnimalAI.UpdateAI))]
@@ -96,6 +120,11 @@ namespace Cjayride.SteadySail
             TameDeck.Freeze(__instance);
             __result = true;
             return false;
+        }
+
+        static void Postfix(AnimalAI __instance)
+        {
+            TameShipXfer.Tick(__instance);
         }
     }
 

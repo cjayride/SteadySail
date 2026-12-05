@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- Alt+E **come aboard** snaps the tame onto the deck beside you (if within hull range). **Let ashore** snaps them off the hull to shore/water.
+
+## 1.1.1
+
+- Alt+Use (AltPlace+E) on a commandable tame: **Let ashore** when the pet is on deck, **Come aboard** when you are on the ship and the pet is not (within range). Temporarily overrides deck lock and sets Follow for boarding until they arrive or timeout.
+
 ## 1.1.0
 
 - Auto-right inverted hulls and skip upside-down tick damage so a capsized boat does not sit there and die.
