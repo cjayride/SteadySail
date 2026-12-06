@@ -13,7 +13,22 @@ namespace Cjayride.SteadySail
 
         internal static Ship Find(Component c)
         {
-            return c == null ? null : Find(c.gameObject);
+            if (c == null)
+            {
+                return null;
+            }
+
+            Collider col = c as Collider;
+            if (col != null && col.attachedRigidbody != null)
+            {
+                Ship fromBody = Find(col.attachedRigidbody);
+                if (fromBody != null)
+                {
+                    return fromBody;
+                }
+            }
+
+            return Find(c.gameObject);
         }
 
         internal static Ship Find(GameObject go)

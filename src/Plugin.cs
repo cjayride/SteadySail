@@ -10,7 +10,7 @@ namespace Cjayride.SteadySail
     {
         public const string PluginGuid = "cjayride.SteadySail";
         public const string PluginName = "Steady Sail";
-        public const string PluginVersion = "1.1.2";
+        public const string PluginVersion = "2.0.0";
 
         public const string RightShipRpc = "cjay.RightShip";
         public const string ShipXferRpc = "cjay.ShipXfer";
@@ -22,7 +22,9 @@ namespace Cjayride.SteadySail
         public static ConfigEntry<bool> BlockUpsideDownDamage;
         public static ConfigEntry<bool> KeepTamesOnShip;
         public static ConfigEntry<bool> AltUseShipXfer;
+        public static ConfigEntry<KeyboardShortcut> ShipXferHotkey;
         public static ConfigEntry<float> ShipXferRange;
+        public static ConfigEntry<float> FollowTransferRange;
         public static ConfigEntry<bool> DeckSnap;
         public static ConfigEntry<float> DeckSnapRange;
         public static ConfigEntry<bool> ConfirmBreakShip;
@@ -47,14 +49,19 @@ namespace Cjayride.SteadySail
                 "How close you must be to right a ship with E.");
             KeepTamesOnShip = Config.Bind("Tames", "Keep stay tames on ships", true,
                 "Tamed animals that are not following will not walk, jump, or chase off a ship. Follow lets them leave after you leave the ship.");
-            AltUseShipXfer = Config.Bind("Tames", "Alt+Use ship transfer", true,
-                "While looking at your tame: Alt+Use (AltPlace+E) lets them ashore when on deck, or come aboard when you are on the ship. Overrides rename in those cases.");
+            AltUseShipXfer = Config.Bind("Tames", "Enable ship transfer", true,
+                "Following tames within Follow transfer range teleport onto the deck when you board. They stay on deck until you use the hotkey to let them ashore (stepping off the ship alone does not bring them).");
+            ShipXferHotkey = Config.Bind("Tames", "Ship transfer hotkey",
+                new KeyboardShortcut(KeyCode.U),
+                "On the ship: bring following tames onto the deck, or let docked tames ashore. Do not press this on shore — board first and they warp to you.");
             ShipXferRange = Config.Bind("Tames", "Ship transfer range", 24f,
-                "Max distance to the tame for Alt+Use let ashore / come aboard.");
+                "Max distance to a hovered tame for the old look-at transfer.");
+            FollowTransferRange = Config.Bind("Tames", "Follow transfer range", 10f,
+                "Following tames this close to you or the hull teleport with you when you board or leave.");
             DeckSnap = Config.Bind("Tames", "Deck snap", true,
                 "Alt+Use warps the tame onto the deck beside you, or off the hull to shore/water. Needed for tall boats.");
-            DeckSnapRange = Config.Bind("Tames", "Deck snap hull range", 12f,
-                "Max horizontal distance from the hull for come-aboard snap.");
+            DeckSnapRange = Config.Bind("Tames", "Deck snap hull range", 48f,
+                "Unused for boarding when you are already next to the ship; kept for config compatibility.");
             ConfirmBreakShip = Config.Bind("Build", "Confirm hammer break", true,
                 "Hammering a ship asks Are you sure you want to break? before it is destroyed.");
             CacheConfig();

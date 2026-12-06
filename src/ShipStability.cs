@@ -242,6 +242,29 @@ namespace Cjayride.SteadySail
             }
 
             __result = Hull.Find(__instance.m_lastGroundBody);
+            if (__result != null)
+            {
+                return;
+            }
+
+            __result = Hull.Find(__instance.m_lastGroundCollider);
+            if (__result != null)
+            {
+                return;
+            }
+
+            Player player = __instance as Player;
+            if (player != null)
+            {
+                Ship local = Ship.GetLocalShip();
+                if (local != null && local.IsPlayerInBoat(player))
+                {
+                    __result = local;
+                    return;
+                }
+            }
+
+            __result = TameDeck.ShipUnderFeet(__instance);
         }
     }
 

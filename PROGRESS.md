@@ -1,10 +1,3 @@
-# Steady Sail — 1.1.2
+# Steady Sail — 2.0.0
 
-## Goal
-Deck snap on Alt+E for tall boats.
-
-## Status
-Build OK.
-
-## Output
-`D:\AI-Agent-Projects\cjaycraft\Cjayride.SteadySail\bin\Release\net481\Cjayride.SteadySail.dll`
+Released: ship transfer U, deck stay/follow, TS zip, modpack cfgs updated (not pack manifest).

@@ -1,6 +1,6 @@
 # Thunderstore zip: flat layout (DLL + manifest + docs), same as SmartShield and other cjayride releases.
 param(
-    [string] $Version = "1.1.2"
+    [string] $Version = "2.0.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -21,13 +21,7 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Copy-Item $dll (Join-Path $dist "Cjayride.SteadySail.dll")
 Copy-Item $dll (Join-Path $stage "Cjayride.SteadySail.dll")
 
-$licenseRoot = Join-Path $root "LICENSE"
-$licensePkg = Join-Path $pkg "LICENSE"
-if (-not (Test-Path $licensePkg) -and (Test-Path $licenseRoot)) {
-    Copy-Item $licenseRoot $licensePkg
-}
-
-foreach ($f in @("manifest.json", "README.md", "CHANGELOG.md", "LICENSE", "icon.png")) {
+foreach ($f in @("manifest.json", "README.md", "CHANGELOG.md", "icon.png")) {
     $src = Join-Path $pkg $f
     if (Test-Path $src) {
         Copy-Item $src (Join-Path $dist $f)

@@ -1,5 +1,62 @@
 # Changelog
 
+## 2.0.0
+
+- **Ship transfer (hotkey U):** mark nearby tames on shore, warp onto deck when you board; let ashore when you leave (not when you step off alone). Follow on deck, full Stay freeze, sparkle VFX, config hotkey and follow range. Tall boats (Holk / Shipyard) supported.
+
+## 1.2.5
+
+- **U** marks nearby tames to board even if you have never pressed Follow/Stay. They warp when you climb aboard.
+
+## 1.2.4
+
+- Stay on a ship fully stops AI (no more running into bulkheads). Follow on deck is unchanged.
+
+## 1.2.3
+
+- One tame tooltip (removed duplicate). Sparkle VFX on board / let-ashore mark. Following tames can walk the deck toward you but cannot walk or jump off.
+
+## 1.2.2
+
+- Hotkey tooltip always on tames and helm. **U** on the boat marks let-ashore; they teleport when **you** leave. Warp no longer sets a bad ground body (ApplyGroundForce NRE).
+
+## 1.2.1
+
+- Do not warp tames while you are still on shore (that hop). Following tames warp onto the **ship deck** after you board. **U** on the boat brings them up or lets them ashore.
+
+## 1.2.0
+
+- Boarding snaps tames toward the open deck near you (flat deck, not mast/rail). Docked tames stay on the ship when you get off; use **U** to let them ashore. You can nudge them on deck.
+
+## 1.1.9
+
+- Following tames within 10m teleport onto the deck when you board, and ashore when you leave. You do not need to look at the animal. Hotkey **U** does the same from the helm.
+
+## 1.1.8
+
+- Come aboard always warps onto the deck beside you (tall boats like Holk). No more swimming under the hull when the side offset missed the deck.
+
+## 1.1.7
+
+- Default ship-transfer hotkey is **U** (not G / Guild, not Ctrl, not Alt+E, not Shift+E). Tooltip uses nearby-ship detection so Come aboard / Let ashore can show on custom boats.
+
+## 1.1.6
+
+- Default ship-transfer hotkey is **Left Alt+E** (was Control+E, which conflicts with crouch).
+
+## 1.1.5
+
+- Fixed ship-transfer tooltip and hotkey never appearing: better “on ship” detection (deck colliders, `GetLocalShip`, ray under feet) and hotkey runs after hover updates each frame. Transfer no longer requires “Keep stay tames on ships” to be enabled.
+
+## 1.1.4
+
+- Ship transfer uses its own config hotkey (default **Left Control+E**), shown in the tame tooltip. Shift+E / Alt+E no longer handle boarding and will not steal Follow/Stay.
+
+## 1.1.3
+
+- Let ashore / come aboard no longer uses vanilla Follow/Stay. The prompt uses the real **AltPlace+Use** key (Left Shift+E by default), not Left Alt.
+- Let ashore warps farther off the hull (or beside you if you already left the boat) and keeps deck-lock off until they are actually ashore.
+
 ## 1.1.2
 
 - Alt+E **come aboard** snaps the tame onto the deck beside you (if within hull range). **Let ashore** snaps them off the hull to shore/water.
