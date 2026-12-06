@@ -1,13 +1,40 @@
 # Steady Sail
 
-Keep boats stable, recoverable, and safe to live on.
+**Sail with your pack. Flip a capsized hull in seconds. Stop fighting physics every time you hoist the sail.**
 
-## Features
+Steady Sail turns Valheim boats into something you can actually live on—stable when you adjust sail height, recoverable when they flip, and built for bringing **tamed animals on deck without the circus act**.
 
-- **Stable sail adjustments** — Dampens roll and caps upward speed when raising or lowering the sail.
-- **Capsized hulls** — Auto-rights inverted ships, blocks upside-down hull tick damage, and lets you press **E** (Use) on an upside-down boat to flip it.
-- **Tames on deck** — Stay pins animals on the ship. **U** marks nearby tames to board; they warp onto the deck when you climb aboard. **U** on the boat arms let-ashore; they teleport when **you** leave the ship. Follow lets them walk the deck toward you without falling off. Plain **E** is still Follow/Stay.
-- **Hammer confirm** — Breaking a ship with the hammer asks **Are you sure you want to break this ship?** with Yes / No.
+![Wolves riding the deck together](https://i.ibb.co/998WkpCh/wolves1.jpg)
+
+## Bring tames aboard (and ashore) without the pain
+
+Vanilla sailing with wolves, lox, or your favorite thrall-pet is misery. Steady Sail gives you **one hotkey workflow** that feels intentional instead of accidental.
+
+- Press **U** near tames on shore to mark them **coming aboard**—they **warp onto the open deck** when **you** climb on (no swimming under the hull, no mast lottery).
+- Press **U** on the boat to arm **let ashore**; your marked pets **teleport to safe ground when you leave the ship** (not when you hop off alone for a quick repair).
+- **Stay** locks them on deck—no bulkhead bonking, no walking off the side.
+- **Follow** lets them **walk the deck toward you** but **cannot fall or jump overboard**.
+- Plain **E** is still vanilla **Follow / Stay**. Ship transfer is separate so you keep full control.
+- Sparkle VFX so you always know who is tagged for board or shore.
+- **Tall boats and mod hulls** (Holk, Balrond Shipyard Karve / Knarr / Snekke / Drakkar / Holk / Ashlands Drakkar) get **deck snap** so warps land on real deck colliders.
+
+![Marked tame ready to come ashore when you leave](https://i.ibb.co/Myc9701m/pet-ashore.jpg)
+
+*Your fleet. Your pack. One key.*
+
+## Capsizing? Not a run-ender anymore
+
+Upside-down longship moments should be funny once—not a resource sink.
+
+- **Auto-right** flips inverted hulls back upright (configurable).
+- **Press E (Use)** on a capsized boat nearby to **right it on demand**.
+- **Blocks upside-down hull tick damage** so you are not punished while you recover.
+
+Combined with **sail settle**—damped roll and a cap on upward speed while the sail moves—you get boats that behave when you actually sail them, not only when they are parked.
+
+## Hammer safety
+
+Breaking a ship with the hammer shows **“Are you sure you want to break this ship?”** with **Yes / No** so one mis-click does not delete your flagship.
 
 ## Configuration
 
@@ -32,6 +59,12 @@ Keep boats stable, recoverable, and safe to live on.
 
 ## Installation
 
-Install **Steady Sail** on both the **client and dedicated server**.
+Install **Steady Sail** on both the **client and dedicated server** (server enforces tame deck behavior for everyone).
 
-Works with vanilla hulls and **Balrond Shipyard** boats (Karve / Knarr / Snekke / Drakkar / Holk / Ashlands Drakkar, including deck colliders and child pieces).
+**Requires:** [BepInEx for Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/).
+
+Works with vanilla hulls and **Balrond Shipyard** boats.
+
+---
+
+**cjayride** — [Discord](https://discord.gg/cjayride)
