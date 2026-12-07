@@ -1,29 +1,12 @@
 # Changelog
 
-## 2.0.5
+## 2.1.0
 
-- **Stay nearby** (default on): Stay stops the current dash, keeps wander close to the Stay point, and will not path out a pen door.
-
-## 2.0.4
-
-- **E** is Pet only. **Y** toggles Follow/Stay on all tamed animals (including boars). **U** is still board/unboard.
-- Config **Follow stay hotkey** (default Y) and **Follow stay for all tames** (default on) for boars and other vanilla pet-only tames.
-
-## 2.0.3
-
-- Boarding uses the **top deck** at your standing height (not the hull interior / keel).
-- Config **Follow stay for all tames** (default on) to enable or disable E Follow/Stay on boars and other non-commandable animals.
-
-## 2.0.2
-
-- Boarding warps tames onto open deck near hull center (not posts/masts), skips occupied spots.
-- **E** Follow/Stay on all tamed animals, including boars.
-
-## 2.0.1
-
-- **U** only marks the tame you are looking at (not every nearby wolf/boar).
-- Works on all tamed animals, including boars (no longer requires Follow/Stay).
-- Press **U** again on the same animal to cancel boarding or letting ashore.
+- **U** — look at **one** tame: mark **board with you** or **let ashore when you leave**; press **U** again on that animal to **cancel**. **Ship transfer range** (default **24m**): out of range shows **not within range** and hides the U tooltip; boarding warp only for marked tames still in range.
+- Deck warp lands on the **open deck** at your standing height (not hull interior, masts, or posts), with spacing so tames do not stack on you or each other.
+- **Y** toggles **Follow / Stay** on **all** tamed animals (including boars). **E** is **Pet** only.
+- **Stay nearby** (default on): on Stay, tames stop dashing for gates and wander within **Stay wander range** (default 3.5m).
+- New or clarified config: **Follow stay hotkey**, **Follow stay for all tames**, **Stay nearby**, **Stay wander range**, **Ship transfer range**.
 
 ## 2.0.0
 

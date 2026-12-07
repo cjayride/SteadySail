@@ -1,5 +1,3 @@
-# Steady Sail — 2.0.5
+# Steady Sail — 2.1.0
 
-Stay nearby (default on): stop dash, wander ~3.5m, no door-path.
-
-DLL: `D:\AI-Agent-Projects\cjaycraft\Cjayride.SteadySail\bin\Release\net481\Cjayride.SteadySail.dll`
+Changelog consolidated (2.0.1–2.0.6 dropped). TS/GH target: v2.1.0.

@@ -10,7 +10,7 @@ namespace Cjayride.SteadySail
     {
         public const string PluginGuid = "cjayride.SteadySail";
         public const string PluginName = "Steady Sail";
-        public const string PluginVersion = "2.0.5";
+        public const string PluginVersion = "2.1.0";
 
         public const string RightShipRpc = "cjay.RightShip";
         public const string ShipXferRpc = "cjay.ShipXfer";
@@ -68,7 +68,7 @@ namespace Cjayride.SteadySail
                 new KeyboardShortcut(KeyCode.U),
                 "While looking at a tamed animal: mark it to board with you, or let it ashore when you leave. Press again on the same animal to cancel. Does not mark every nearby tame.");
             ShipXferRange = Config.Bind("Tames", "Ship transfer range", 24f,
-                "Max distance to a hovered tame for the old look-at transfer.");
+                "Max distance to the hovered tame for U board/unboard. Out of range shows not within range and hides the U tooltip.");
             FollowTransferRange = Config.Bind("Tames", "Follow transfer range", 10f,
                 "Following tames this close to you or the hull teleport with you when you board or leave.");
             DeckSnap = Config.Bind("Tames", "Deck snap", true,

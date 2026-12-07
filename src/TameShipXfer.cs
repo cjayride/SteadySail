@@ -73,8 +73,7 @@ namespace Cjayride.SteadySail
                 return false;
             }
 
-            float range = Plugin.ShipXferRange.Value;
-            if (Vector3.Distance(userCh.transform.position, pet.transform.position) > range)
+            if (!InTransferRange(userCh as Player, tame))
             {
                 return false;
             }
@@ -669,7 +668,27 @@ namespace Cjayride.SteadySail
                 return;
             }
 
+            if (!IsMarked(hover.m_character) && !InTransferRange(local, hover))
+            {
+                local.Message(MessageHud.MessageType.Center, hover.GetHoverName() + " — not within range");
+                return;
+            }
+
             ToggleHoverTame(local, hover);
+        }
+
+        internal static bool InTransferRange(Player player, Tameable tame)
+        {
+            if (player == null || tame == null || tame.m_character == null)
+            {
+                return false;
+            }
+
+            float range = Plugin.ShipXferRange != null ? Plugin.ShipXferRange.Value : 24f;
+            Vector3 a = player.transform.position;
+            Vector3 b = tame.m_character.transform.position;
+            a.y = b.y;
+            return Vector3.Distance(a, b) <= range;
         }
 
         static bool IsMarked(Character pet)
@@ -812,7 +831,7 @@ namespace Cjayride.SteadySail
                     continue;
                 }
 
-                if (PendingBoardPets.Contains(id))
+                if (PendingBoardPets.Contains(id) && InTransferRange(player, tame))
                 {
                     into.Add(tame);
                 }
@@ -943,8 +962,17 @@ namespace Cjayride.SteadySail
                 return null;
             }
 
-            string keys = HotkeyLabel();
             Character pet = tame.m_character;
+            if (pet != null && !IsMarked(pet))
+            {
+                Player player = user as Player;
+                if (player != null && !InTransferRange(player, tame))
+                {
+                    return null;
+                }
+            }
+
+            string keys = HotkeyLabel();
             if (pet != null && IsMarked(pet))
             {
                 return "\n[<color=yellow><b>" + keys + "</b></color>] Cancel ship move";

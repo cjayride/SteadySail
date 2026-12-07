@@ -1,6 +1,6 @@
 # Thunderstore zip: flat layout (DLL + manifest + docs), same as SmartShield and other cjayride releases.
 param(
-    [string] $Version = "2.0.5"
+    [string] $Version = "2.1.0"
 )
 
 $ErrorActionPreference = "Stop"
