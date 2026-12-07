@@ -10,7 +10,7 @@ namespace Cjayride.SteadySail
     {
         public const string PluginGuid = "cjayride.SteadySail";
         public const string PluginName = "Steady Sail";
-        public const string PluginVersion = "2.0.0";
+        public const string PluginVersion = "2.0.5";
 
         public const string RightShipRpc = "cjay.RightShip";
         public const string ShipXferRpc = "cjay.ShipXfer";
@@ -23,10 +23,14 @@ namespace Cjayride.SteadySail
         public static ConfigEntry<bool> KeepTamesOnShip;
         public static ConfigEntry<bool> AltUseShipXfer;
         public static ConfigEntry<KeyboardShortcut> ShipXferHotkey;
+        public static ConfigEntry<KeyboardShortcut> FollowStayHotkey;
         public static ConfigEntry<float> ShipXferRange;
         public static ConfigEntry<float> FollowTransferRange;
         public static ConfigEntry<bool> DeckSnap;
         public static ConfigEntry<float> DeckSnapRange;
+        public static ConfigEntry<bool> ExtraTameCommands;
+        public static ConfigEntry<bool> StayNearby;
+        public static ConfigEntry<float> StayWanderRange;
         public static ConfigEntry<bool> ConfirmBreakShip;
         public static ConfigEntry<float> FlipRange;
 
@@ -47,13 +51,22 @@ namespace Cjayride.SteadySail
                 "Skip vanilla upside-down tick damage while the hull is inverted.");
             FlipRange = Config.Bind("Stability", "Right-ship range", 12f,
                 "How close you must be to right a ship with E.");
+            StayNearby = Config.Bind("Tames", "Stay nearby", true,
+                "On Stay, tames stop immediately and wander close to that spot instead of running for an open gate or chasing something outside the pen.");
+            StayWanderRange = Config.Bind("Tames", "Stay wander range", 3.5f,
+                "How far a Stay tame may wander from the Stay point, in meters.");
+            ExtraTameCommands = Config.Bind("Tames", "Follow stay for all tames", true,
+                "If on, Y Follow/Stay works on tamed animals that do not have it in vanilla (boars, etc.). Wolves always work. E stays Pet.");
+            FollowStayHotkey = Config.Bind("Tames", "Follow stay hotkey",
+                new KeyboardShortcut(KeyCode.Y),
+                "Look at a tamed animal and press this to toggle Follow/Stay. Default Y. E remains Pet.");
             KeepTamesOnShip = Config.Bind("Tames", "Keep stay tames on ships", true,
                 "Tamed animals that are not following will not walk, jump, or chase off a ship. Follow lets them leave after you leave the ship.");
             AltUseShipXfer = Config.Bind("Tames", "Enable ship transfer", true,
-                "Following tames within Follow transfer range teleport onto the deck when you board. They stay on deck until you use the hotkey to let them ashore (stepping off the ship alone does not bring them).");
+                "Look at one tamed animal and press the hotkey to mark it. It warps onto the deck when you board, or ashore when you leave. Press the hotkey again on that animal to cancel.");
             ShipXferHotkey = Config.Bind("Tames", "Ship transfer hotkey",
                 new KeyboardShortcut(KeyCode.U),
-                "On the ship: bring following tames onto the deck, or let docked tames ashore. Do not press this on shore — board first and they warp to you.");
+                "While looking at a tamed animal: mark it to board with you, or let it ashore when you leave. Press again on the same animal to cancel. Does not mark every nearby tame.");
             ShipXferRange = Config.Bind("Tames", "Ship transfer range", 24f,
                 "Max distance to a hovered tame for the old look-at transfer.");
             FollowTransferRange = Config.Bind("Tames", "Follow transfer range", 10f,

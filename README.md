@@ -10,11 +10,11 @@ Steady Sail turns Valheim boats into something you can actually live on—stable
 
 Vanilla sailing with wolves, lox, or your favorite thrall-pet is misery. Steady Sail gives you **one hotkey workflow** that feels intentional instead of accidental.
 
-- Press **U** near tames on shore to mark them **coming aboard**—they **warp onto the open deck** when **you** climb on (no swimming under the hull, no mast lottery).
-- Press **U** on the boat to arm **let ashore**; your marked pets **teleport to safe ground when you leave the ship** (not when you hop off alone for a quick repair).
-- **Stay** locks them on deck—no bulkhead bonking, no walking off the side.
-- **Follow** lets them **walk the deck toward you** but **cannot fall or jump overboard**.
-- Plain **E** is still vanilla **Follow / Stay**. Ship transfer is separate so you keep full control.
+- **U** — look at **one** tame: mark **board with you** or **let ashore when you leave** (press **U** again to cancel). Warps onto the **open deck**, not posts or hull interior.
+- **Y** — toggle **Follow / Stay** on **all** tamed animals (including boars).
+- **E** — **Pet** only (no Follow/Stay on E).
+- On deck: **Stay** pins them; **Follow** lets them walk the deck but not jump or walk overboard.
+- **Stay nearby** (config): Stay does not dash for the pen gate—wanders close to the Stay spot.
 - Sparkle VFX so you always know who is tagged for board or shore.
 - **Tall boats and mod hulls** (Holk, Balrond Shipyard Karve / Knarr / Snekke / Drakkar / Holk / Ashlands Drakkar) get **deck snap** so warps land on real deck colliders.
 
@@ -48,11 +48,15 @@ Breaking a ship with the hammer shows **“Are you sure you want to break this s
 | `Right ship with E` | `true` | Use (E) on an inverted ship to right it. |
 | `Block upside-down hull damage` | `true` | Skip vanilla inverted-hull tick damage. |
 | `Right-ship range` | `12` | Distance for the E right-ship action. |
+| `Stay nearby` | `true` | Stay stops door-dash; wander near Stay point. |
+| `Stay wander range` | `3.5` | Meters a Stay tame may wander. |
+| `Follow stay for all tames` | `true` | Y Follow/Stay on boars and other pet-only tames. |
+| `Follow stay hotkey` | `Y` | Follow/Stay toggle while looking at a tame. |
 | `Keep stay tames on ships` | `true` | Pin stay-mode tames to the deck. |
-| `Enable ship transfer` | `true` | U boarding and let-ashore (not Follow/Stay). |
-| `Ship transfer hotkey` | `U` | Keybind for boarding / let ashore. |
-| `Ship transfer range` | `24` | Max distance when hovering a tame. |
-| `Follow transfer range` | `10` | Nearby tames included when you board or mark with U. |
+| `Enable ship transfer` | `true` | U boarding and let-ashore. |
+| `Ship transfer hotkey` | `U` | Board / let ashore (one tame at a time). |
+| `Ship transfer range` | `24` | Legacy hover range (compatibility). |
+| `Follow transfer range` | `10` | Legacy follow range (compatibility). |
 | `Deck snap` | `true` | Warp onto deck / off hull (tall boats). |
 | `Deck snap hull range` | `48` | Legacy hull-range key (compatibility). |
 | `Confirm hammer break` | `true` | Yes/No popup before hammering a ship apart. |

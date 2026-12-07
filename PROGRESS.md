@@ -1,3 +1,5 @@
-# Steady Sail — 2.0.0
+# Steady Sail — 2.0.5
 
-Released: ship transfer U, deck stay/follow, TS zip, modpack cfgs updated (not pack manifest).
+Stay nearby (default on): stop dash, wander ~3.5m, no door-path.
+
+DLL: `D:\AI-Agent-Projects\cjaycraft\Cjayride.SteadySail\bin\Release\net481\Cjayride.SteadySail.dll`

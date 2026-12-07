@@ -38,13 +38,7 @@ namespace Cjayride.SteadySail
                 return true;
             }
 
-            MonsterAI monster = ai as MonsterAI;
-            if (monster == null)
-            {
-                return true;
-            }
-
-            GameObject follow = monster.GetFollowTarget();
+            GameObject follow = TameFollow.GetTarget(ai);
             if (follow == null)
             {
                 return true;
@@ -61,17 +55,13 @@ namespace Cjayride.SteadySail
                 return false;
             }
 
-            MonsterAI monster = ai as MonsterAI;
-            if (monster != null)
+            GameObject follow = TameFollow.GetTarget(ai);
+            if (follow != null)
             {
-                GameObject follow = monster.GetFollowTarget();
-                if (follow != null)
+                Character leader = follow.GetComponent<Character>();
+                if (leader != null && OnShip(leader) && OnShip(ai.m_character))
                 {
-                    Character leader = follow.GetComponent<Character>();
-                    if (leader != null && OnShip(leader) && OnShip(ai.m_character))
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
 
@@ -236,16 +226,22 @@ namespace Cjayride.SteadySail
     [HarmonyPatch(typeof(AnimalAI), nameof(AnimalAI.UpdateAI))]
     static class AnimalStayOnShip
     {
-        static bool Prefix(AnimalAI __instance, ref bool __result)
+        static bool Prefix(AnimalAI __instance, float dt, ref bool __result)
         {
-            if (!TameDeck.ShouldFreezeOnDeck(__instance))
+            if (TameDeck.ShouldFreezeOnDeck(__instance))
             {
-                return true;
+                TameDeck.Freeze(__instance);
+                __result = true;
+                return false;
             }
 
-            TameDeck.Freeze(__instance);
-            __result = true;
-            return false;
+            if (TameFollow.TickAnimal(__instance, dt))
+            {
+                __result = true;
+                return false;
+            }
+
+            return true;
         }
 
         static void Postfix(AnimalAI __instance)
