@@ -670,7 +670,7 @@ namespace Cjayride.SteadySail
 
             if (!IsMarked(hover.m_character) && !InTransferRange(local, hover))
             {
-                local.Message(MessageHud.MessageType.Center, hover.GetHoverName() + " — not within range");
+                SeneaLNotify.TameTransfer(local, hover.GetHoverName() + " — not within range");
                 return;
             }
 
@@ -717,13 +717,13 @@ namespace Cjayride.SteadySail
             if (TameDeck.OnShip(pet))
             {
                 PendingAshore.Add(id);
-                player.Message(MessageHud.MessageType.Center,
+                SeneaLNotify.TameTransfer(player,
                     tame.GetHoverName() + " — will come ashore when you leave");
             }
             else
             {
                 PendingBoardPets.Add(id);
-                player.Message(MessageHud.MessageType.Center,
+                SeneaLNotify.TameTransfer(player,
                     tame.GetHoverName() + " — will board when you climb aboard");
             }
 
@@ -738,7 +738,7 @@ namespace Cjayride.SteadySail
             PendingAshore.Remove(id);
             ByCharacter.Remove(id);
             Request(tame, player, ShipXferMode.None);
-            player.Message(MessageHud.MessageType.Center, tame.GetHoverName() + " — cancelled");
+            SeneaLNotify.TameTransfer(player, tame.GetHoverName() + " — cancelled");
         }
 
         static void ReleaseAshore(Player player, Ship ship)
@@ -991,11 +991,11 @@ namespace Cjayride.SteadySail
             string name = tame.GetHoverName();
             if (mode == ShipXferMode.Disembark)
             {
-                user.Message(MessageHud.MessageType.Center, name + " — letting ashore");
+                SeneaLNotify.TameTransfer(user, name + " — letting ashore");
             }
             else
             {
-                user.Message(MessageHud.MessageType.Center, name + " — coming aboard");
+                SeneaLNotify.TameTransfer(user, name + " — coming aboard");
             }
 
             if (tame.m_character != null)

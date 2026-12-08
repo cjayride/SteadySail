@@ -10,7 +10,7 @@ namespace Cjayride.SteadySail
     {
         public const string PluginGuid = "cjayride.SteadySail";
         public const string PluginName = "Steady Sail";
-        public const string PluginVersion = "2.1.1";
+        public const string PluginVersion = "2.1.2";
 
         public const string RightShipRpc = "cjay.RightShip";
         public const string ShipXferRpc = "cjay.ShipXfer";

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.2
+
+- Ship transfer toasts (U mark, cancel, board, ashore, out of range) use SeneaL UI side notices when SeneaL is loaded; otherwise center message as before.
+
 ## 2.1.1
 
 - Fixed game-load crash: Harmony `AmbiguousMatchException` on `BaseAI.SetPatrolPoint` (two overloads). Stay nearby patches both.
