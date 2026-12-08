@@ -120,8 +120,17 @@ namespace Cjayride.SteadySail
         }
     }
 
-    [HarmonyPatch(typeof(BaseAI), nameof(BaseAI.SetPatrolPoint))]
+    [HarmonyPatch(typeof(BaseAI), nameof(BaseAI.SetPatrolPoint), new System.Type[] { })]
     static class StayResetOnPatrol
+    {
+        static void Postfix(BaseAI __instance)
+        {
+            TameStay.SnapToStay(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(BaseAI), nameof(BaseAI.SetPatrolPoint), typeof(Vector3))]
+    static class StayResetOnPatrolPoint
     {
         static void Postfix(BaseAI __instance)
         {

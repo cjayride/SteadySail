@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- Fixed game-load crash: Harmony `AmbiguousMatchException` on `BaseAI.SetPatrolPoint` (two overloads). Stay nearby patches both.
+
 ## 2.1.0
 
 - **U** — look at **one** tame: mark **board with you** or **let ashore when you leave**; press **U** again on that animal to **cancel**. **Ship transfer range** (default **24m**): out of range shows **not within range** and hides the U tooltip; boarding warp only for marked tames still in range.
